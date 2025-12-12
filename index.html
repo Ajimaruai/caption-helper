@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Caption Helper v3.1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Caption Helper <span style="font-size:0.6em; color:#666;">v3.1</span></h1>
+    <div style="display:flex; gap:5px;">
+        <button class="btn" onclick="exportData()">Backup</button>
+        <button class="btn" onclick="document.getElementById('import-file').click()">Restore</button>
+        <input type="file" id="import-file" style="display:none" onchange="importData(this)">
+    </div>
+</header>
+
+<div class="container">
+    <div class="editor-area">
+        <div class="draft-tabs" id="draft-tabs">
+            <div class="draft-tab active" onclick="switchDraft(0)">Draft 1</div>
+            <div class="draft-tab" onclick="switchDraft(1)">Draft 2</div>
+            <div class="draft-tab" onclick="switchDraft(2)">Draft 3</div>
+            <div class="draft-tab" onclick="switchDraft(3)">Draft 4</div>
+            <div class="draft-tab" onclick="switchDraft(4)">Draft 5</div>
+        </div>
+        <textarea id="main-editor" placeholder="ここに文章を入力..."></textarea>
+        <div class="editor-tools">
+            <span class="char-count" id="char-count">0 chars</span>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button class="btn btn-date" onclick="insertDate()">📅 Date</button>
+                <button class="btn" onclick="clearEditor()">Clear</button>
+                <button class="btn btn-primary" onclick="copyText()">COPY</button>
+                <button class="btn btn-x" onclick="postToX()">𝕏 Post</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="palette-area">
+        <div class="tabs" id="category-tabs"></div>
+        <div class="tag-list" id="tag-container"></div>
+        <div style="padding: 10px; border-top: 1px solid #333; text-align: center; background: #222;">
+            <button class="btn" onclick="openTagModal()" style="width:100%;">+ Add Tag</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="tag-modal">
+    <div class="modal">
+        <h2 id="modal-title">Add Tag</h2>
+        <div class="form-group">
+            <label>Button Name</label>
+            <input type="text" id="input-label" placeholder="e.g. #AI">
+        </div>
+        <div class="form-group">
+            <label>Insert Content</label>
+            <textarea id="input-text" rows="3" placeholder="e.g. #AI #AIart"></textarea>
+        </div>
+        <div class="btn-group">
+            <button class="btn btn-danger" id="btn-delete" style="margin-right:auto; visibility:hidden;" onclick="deleteTag()">Delete</button>
+            <button class="btn" onclick="closeModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveTag()">Save</button>
+        </div>
+    </div>
+</div>
+
+<div id="menu-backdrop" onclick="closeContextMenu()"></div>
+<div class="context-menu" id="context-menu">
+    <div onclick="editContextTag()">✏️ Edit</div>
+    <div onclick="deleteContextTag()" style="color:var(--danger-color);">🗑️ Delete</div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
